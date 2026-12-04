@@ -1,10 +1,10 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -O2 -std=c17
+CFLAGS = -Wall -Wextra -O0 -std=c17 -g
 
-TARGET ?= 1
+TARGET ?= day1
 
-SRC = day$(TARGET).c
-BIN = bin/day$(TARGET)
+SRC = $(TARGET).c
+BIN = bin/$(TARGET)
 
 .PHONY: all run clean
 
