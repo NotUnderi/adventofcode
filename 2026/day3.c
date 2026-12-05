@@ -22,12 +22,27 @@ void square_chk(char input[][256], size_t length){
 }
 void rot_square_chk(char input[][256], size_t length){
     int squares = 0;
-    int step = 0;
-    int dx = 0;
-    int dy = 0;
 
 
-    printf("Squares: %d\n",squares);
+
+    for (int y1 = 0;y1<length;y1++){
+        for(int x1=0;input[y1][x1]!='\0';x1++){
+            if(input[y1][x1] == '#'){
+                for(int y2 = 0;y2<length;y2++){
+                    for(int x2 = 0;input[y2][x2]!='\0';x2++){
+                        if(input[y2][x2] == '#'){
+                            if(y1 == y2 && x1 == x2) continue;
+                            int dx = x2 - x1;
+                            int dy = y2 - y1;
+                            if(input[y1+dx][x1-dy] == '#' && input[y2+dx][x2-dy] == '#') squares+=1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    printf("Squares: %d\n",squares/4);
 }
 
 
@@ -69,6 +84,6 @@ int main(){
     }
 
     square_chk(data, count);
-    //square_chk(dummy_input,6);
+    rot_square_chk(data,count);
     return 0;
 }
